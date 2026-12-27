@@ -1,0 +1,15 @@
+{
+  "name": "nuvio-pcloud-addon",
+  "version": "1.0.0",
+  "description": "PCloud addon for Nuvio - integrates PCloud storage with Nuvio platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["nuvio", "pcloud", "cloud-storage", "addon"],
+  "author": "User",
+  "license": "MIT",
+  "dependencies": {
+    "pcloud-sdk-js": "^1.0.0"
+  }
+}

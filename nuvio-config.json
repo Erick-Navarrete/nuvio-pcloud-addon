@@ -1,0 +1,40 @@
+{
+  "addonName": "pcloud",
+  "displayName": "PCloud Storage",
+  "description": "Add PCloud cloud storage to Nuvio",
+  "version": "1.0.0",
+  "author": "User",
+  "type": "storage",
+
+  "configuration": {
+    "authentication": {
+      "type": "oauth2",
+      "tokenEndpoint": "https://api.pcloud.com/oauth2/token",
+      "authorizeEndpoint": "https://login.pcloud.com/oauth2/authorize",
+      "scopes": ["files.read", "files.write"],
+      "tokenStorage": "localStorage" // or sessionStorage, database, etc.
+    },
+
+    "pcloudSdk": {
+      "package": "pcloud-sdk-js",
+      "initialization": "createClient('access_token')",
+      "methods": {
+        "listFolder": "client.listfolder(folderId)",
+        "uploadFile": "client.upload(file, folderId, options)",
+        "getMetadata": "client.getfileinfo(path)"
+      }
+    }
+  },
+
+  "endpoints": {
+    "listFiles": "/api/pcloud/files",
+    "uploadFile": "/api/pcloud/upload",
+    "downloadFile": "/api/pcloud/download",
+    "deleteFile": "/api/pcloud/delete"
+  },
+
+  "settings": {
+    "required": ["accessToken", "defaultFolderId"],
+    "optional": ["syncInterval", "autoUpload"]
+  }
+}
