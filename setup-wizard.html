@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuvio PCloud Setup Wizard</title>
+  <title>Nuvio pCloud Setup Wizard</title>
   <style>
     :root {
       --primary: #4a90e2;
@@ -20,12 +20,16 @@
       --bg: #ffffff;
       --card: #fafafa;
       --border: #e2e8f0;
+      --code-bg: #2d3748;
+      --code-fg: #68d391;
     }
 
     [data-theme="dark"]:root {
       --bg: #1a202c;
       --card: #2d3748;
       --border: #4a5568;
+      --code-bg: #4a5568;
+      --code-fg: #9f87d9;
     }
 
     * {
@@ -147,6 +151,12 @@
       gap: 15px;
     }
 
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn {
       display: inline-block;
       padding: 10px 20px;
@@ -218,14 +228,22 @@
     }
 
     .code-block {
-      background: #2d3748;
-      color: #68d391;
       padding: 15px;
       border-radius: 4px;
       font-family: "Courier New", monospace;
       font-size: 12px;
       overflow-x: auto;
       margin: 15px 0;
+    }
+
+    .code-block[data-theme="light"] {
+      background: var(--code-bg);
+      color: var(--code-fg);
+    }
+
+    .code-block[data-theme="dark"] {
+      background: var(--code-bg);
+      color: var(--code-fg);
     }
 
     .token-hint {
@@ -237,16 +255,24 @@
       color: #4a5568;
     }
 
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
     }
   </style>
 </head>
 <body>
+
+  <div class="theme-toggle">
+    <button id="themeBtn" aria-label="Toggle dark mode" style="padding: 5px 10px; font-size: 12px;">
+      🌓
+    </button>
+  </div>
+
   <div class="wizard-container">
-    <h1>Nuvio PCloud Setup Wizard</h1>
+    <h1>Nuvio pCloud Setup Wizard</h1>
 
     <div class="step-progress">
       <span style="width: 25%">.</span>
@@ -258,9 +284,9 @@
     <!-- Step 1: Welcome -->
     <div id="step1" class="step-pane active">
       <h2>Welcome</h2>
-      <p>This wizard will guide you through setting up PCloud integration with Nuvio.</p>
+      <p>This wizard will guide you through setting up pCloud integration with Nuvio.</p>
 
-      <p>PCloud is a cloud storage service that lets you store, share, and access your files from anywhere.</p>
+      <p>pCloud is a cloud storage service that lets you store, share, and access your files from anywhere.</p>
 
       <button class="btn btn-primary" onclick="nextStep()">Get Started</button>
     </div>
@@ -268,13 +294,13 @@
     <!-- Step 2: OAuth2 Authentication -->
     <div id="step2" class="step-pane">
       <h2>OAuth2 Authentication</h2>
-      <p>To connect PCloud with Nuvio, you need to authorize the application.</p>
+      <p>To connect pCloud with Nuvio, you need to authorize the application.</p>
 
       <div class="card">
         <h3>Authorization Code Flow</h3>
         <ol>
-          <li>Click "Authorize App" below to visit the PCloud authorization page</li>
-          <li>Sign in with your PCloud account</li>
+          <li>Click "Authorize App" below to visit the pCloud authorization page</li>
+          <li>Sign in with your pCloud account</li>
           <li>Grant permission for the application to access your files</li>
           <li>You'll be redirected back with an authorization code</li>
         </ol>
@@ -282,13 +308,13 @@
 
       <div class="form-group">
         <label for="client-id">Client ID</label>
-        <input type="text" id="client-id" placeholder="Your PCloud Client ID" readonly>
-        <p class="token-hint">Get this from the PCloud My Apps portal</p>
+        <input type="text" id="client-id" placeholder="Your pCloud Client ID" readonly>
+        <p class="token-hint">Get this from the pCloud My Apps portal</p>
       </div>
 
       <div class="form-group">
         <label for="client-secret">Client Secret</label>
-        <input type="text" id="client-secret" placeholder="Your PCloud Client Secret" readonly>
+        <input type="text" id="client-secret" placeholder="Your pCloud Client Secret" readonly>
         <p class="token-hint">Keep this secret secure</p>
       </div>
 
@@ -310,7 +336,7 @@
     <!-- Step 3: Access Token Configuration -->
     <div id="step3" class="step-pane">
       <h2>Access Token Configuration</h2>
-      <p>You need a PCloud OAuth2 access token to interact with your storage.</p>
+      <p>You need a pCloud OAuth2 access token to interact with your storage.</p>
 
       <p>There are two ways to obtain a token:</p>
 
@@ -320,7 +346,7 @@
 
         <div class="form-group">
           <label for="authorization-code">Authorization Code</label>
-          <input type="text" id="authorization-code" placeholder="Exchange code from PCloud">
+          <input type="text" id="authorization-code" placeholder="Exchange code from pCloud">
         </div>
 
         <button class="btn btn-primary" onclick="exchangeCode()">Exchange for Token</button>
@@ -328,11 +354,11 @@
 
       <div class="form-group" id="token-storage-option" style="display: none;">
         <label>Option B: Use Existing Token</label>
-        <p>If you already have a PCloud access token, enter it below.</p>
+        <p>If you already have a pCloud access token, enter it below.</p>
 
         <div class="form-group">
-          <label for="access-token">PCloud Access Token</label>
-          <input type="password" id="access-token" placeholder="Your PCloud OAuth2 access token">
+          <label for="access-token">pCloud Access Token</label>
+          <input type="password" id="access-token" placeholder="Your pCloud OAuth2 access token">
         </div>
 
         <p class="token-hint">Or set PCLOUD_ACCESS_TOKEN environment variable</p>
@@ -354,14 +380,14 @@
       <h2>Setup Complete!</h2>
 
       <div class="card alert-success">
-        <h3>✅ Your PCloud addon is now configured</h3>
-        <p>You can now use PCloud storage with Nuvio.</p>
+        <h3>✅ Your pCloud addon is now configured</h3>
+        <p>You can now use pCloud storage with Nuvio.</p>
       </div>
 
       <h3>Next Steps:</h3>
       <ol>
         <li>Restart Nuvio if it's running</li>
-        <li>Set your PCloud access token:</li>
+        <li>Set your pCloud access token:</li>
       </ol>
 
       <div class="code-block" id="env-snippet"></div>
@@ -371,9 +397,9 @@
 
       <p>You can now:</p>
       <ul>
-        <li>Browse your PCloud files from Nuvio</li>
-        <li>Upload files from Nuvio to PCloud</li>
-        <li>Download files from PCloud to Nuvio</li>
+        <li>Browse your pCloud files from Nuvio</li>
+        <li>Upload files from Nuvio to pCloud</li>
+        <li>Download files from pCloud to Nuvio</li>
       </ul>
 
       <button class="btn btn-secondary" onclick="restartWizard()">Set Up Another Account</button>
@@ -468,7 +494,7 @@
           return;
         }
 
-        showAlert('token-alert', 'Validating token with PCloud...', 'warning');
+        showAlert('token-alert', 'Validating token with pCloud...', 'warning');
 
         setTimeout(() => {
           // Simulate successful validation
@@ -529,9 +555,35 @@
         document.getElementById('token-alert').style.display = 'none';
       }
 
+      // Theme toggle
+      function initThemeToggle() {
+        const themeBtn = document.getElementById('themeBtn');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or system preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          html.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          html.setAttribute('data-theme', 'dark');
+        }
+
+        themeBtn.addEventListener('click', () => {
+          if (html.getAttribute('data-theme') === 'dark') {
+            html.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+          } else {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+          }
+        });
+      }
+
       // Initialize
       showStep(1);
+      initThemeToggle();
     </script>
   </div>
+
 </body>
 </html>

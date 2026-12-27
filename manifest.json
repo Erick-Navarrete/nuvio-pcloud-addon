@@ -1,0 +1,30 @@
+{
+  "name": "pCloud 5.2",
+  "description": "Fast, cached, auto-sort pCloud catalog for Stremio.",
+  "id": "pcloud.rocksolid.v5",
+  "version": "5.2.0",
+  "author": "User",
+  "type": "video",
+  "resources": {
+    "stream": {
+      "types": ["movie", "series", "anime"],
+      "id": "stream"
+    },
+    "catalog": {
+      "types": ["movie", "series"],
+      "id": "catalog"
+    },
+    "meta": {
+      "types": ["movie", "series"],
+      "id": "meta"
+    }
+  },
+  "author": {
+    "name": "User",
+    "url": "https://github.com/Erick-Navarrete/nuvio-pcloud-addon"
+  },
+  "capabilities": {
+    "ui": true,
+    "manifest_hooks": true
+  }
+}
