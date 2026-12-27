@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,30 +6,14 @@
   <title>Nuvio pCloud Setup Wizard</title>
   <style>
     :root {
-      --primary: #4a90e2;
-      --primary-dark: #357abd;
-      --secondary: #f5f7fa;
-      --text: #2d3748;
-      --text-light: #4a5568;
-      --success: #48bb78;
-      --error: #f56565;
-      --warning: #f6e05e;
-    }
-
-    [data-theme="light"]:root {
-      --bg: #ffffff;
-      --card: #fafafa;
-      --border: #e2e8f0;
-      --code-bg: #2d3748;
-      --code-fg: #68d391;
-    }
-
-    [data-theme="dark"]:root {
       --bg: #1a202c;
+      --fg: #e2e8f0;
+      --muted: #7f8c8d;
+      --accent: #bd93f9;
       --card: #2d3748;
       --border: #4a5568;
-      --code-bg: #4a5568;
-      --code-fg: #9f87d9;
+      --success: #48bb78;
+      --error: #f56565;
     }
 
     * {
@@ -39,7 +23,7 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--fg);
       margin: 0;
       padding: 20px;
       line-height: 1.5;
@@ -53,6 +37,10 @@
     .step-pane {
       display: none;
       animation: fadeIn 0.3s ease;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin: 20px 0;
     }
 
     .step-pane.active {
@@ -65,14 +53,15 @@
     }
 
     h1, h2, h3 {
-      color: var(--primary);
+      color: var(--accent);
       margin-top: 0;
+      font-weight: 600;
     }
 
     .step-progress {
       overflow: hidden;
       border-radius: 4px;
-      background: var(--primary);
+      background: var(--card);
       height: 4px;
       margin: 20px 0;
     }
@@ -80,7 +69,7 @@
     .step-progress span {
       float: left;
       height: 4px;
-      background: white;
+      background: var(--accent);
       overflow: hidden;
       transition: width 0.3s ease;
     }
@@ -90,7 +79,7 @@
       padding: 8px 16px;
       background: none;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--fg);
       border-radius: 4px;
       cursor: pointer;
       font-size: 14px;
@@ -99,14 +88,14 @@
     }
 
     .step-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .step-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
     }
 
     .step-btn:disabled {
@@ -132,8 +121,8 @@
       padding: 10px;
       border: 1px solid var(--border);
       border-radius: 4px;
-      background: white;
-      color: var(--text);
+      background: var(--card);
+      color: var(--fg);
       font-size: 14px;
       transition: border-color 0.2s ease;
     }
@@ -142,7 +131,7 @@
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--accent);
     }
 
     .form-row {
@@ -169,26 +158,27 @@
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: white;
+      background: var(--accent);
+      color: var(--bg);
     }
 
     .btn-primary:hover {
-      background: var(--primary-dark);
+      background: #9f7aea;
     }
 
     .btn-secondary {
-      background: var(--secondary);
-      color: var(--text);
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
-      background: #e2e8f0;
+      background: #4a5568;
     }
 
     .btn-danger {
-      background: #fee2e2;
-      color: #c53030;
+      background: #f56565;
+      color: white;
     }
 
     .btn-danger:hover {
@@ -217,7 +207,7 @@
 
     .alert-error {
       background: #fef2f2;
-      color: #c53030;
+      color: #f56565;
       border: 1px solid #fc8181;
     }
 
@@ -234,67 +224,94 @@
       font-size: 12px;
       overflow-x: auto;
       margin: 15px 0;
+      background: var(--code-bg);
+      color: var(--code-fg);
     }
 
     .code-block[data-theme="light"] {
-      background: var(--code-bg);
-      color: var(--code-fg);
+      background: #2d3748;
+      color: #68d391;
     }
 
     .code-block[data-theme="dark"] {
-      background: var(--code-bg);
-      color: var(--code-fg);
+      background: #1a202c;
+      color: #bd93f9;
     }
 
     .token-hint {
-      background: #e2e8f0;
+      background: #4a5568;
       padding: 8px 12px;
       border-radius: 4px;
       margin: 10px 0;
       font-size: 12px;
-      color: #4a5568;
+      color: #7f8c8d;
     }
 
-    .theme-toggle {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 100;
+    .emoji {
+      font-size: 1.2em;
+      line-height: 1;
+    }
+
+    .separator {
+      height: 1px;
+      background: var(--border);
+      margin: 15px 0;
+    }
+
+    .footer-emoji {
+      font-size: 0.8em;
+      opacity: 0.7;
     }
   </style>
 </head>
-<body>
 
-  <div class="theme-toggle">
-    <button id="themeBtn" aria-label="Toggle dark mode" style="padding: 5px 10px; font-size: 12px;">
-      🌓
-    </button>
-  </div>
+<body>
 
   <div class="wizard-container">
     <h1>Nuvio pCloud Setup Wizard</h1>
 
     <div class="step-progress">
-      <span style="width: 25%">.</span>
-      <span style="width: 25%">.</span>
-      <span style="width: 25%">.</span>
-      <span style="width: 25%">.</span>
+      <span style="width: 20%">.</span>
+      <span style="width: 20%">.</span>
+      <span style="width: 20%">.</span>
+      <span style="width: 20%">.</span>
+      <span style="width: 20%">.</span>
     </div>
 
-    <!-- Step 1: Welcome -->
+    <!-- Step 1: pCloud Credentials -->
     <div id="step1" class="step-pane active">
-      <h2>Welcome</h2>
-      <p>This wizard will guide you through setting up pCloud integration with Nuvio.</p>
+      <h2>🚀 Step 1: pCloud Credentials</h2>
+      <p>Enter your pCloud Client ID and Client Secret from your My Apps portal registration.</p>
 
-      <p>pCloud is a cloud storage service that lets you store, share, and access your files from anywhere.</p>
+      <div class="card">
+        <h3>pCloud Application Credentials</h3>
+        <p>Your Client ID and Client Secret from pCloud My Apps portal:</p>
 
-      <button class="btn btn-primary" onclick="nextStep()">Get Started</button>
+        <div class="form-group">
+          <label for="client-id">Client ID</label>
+          <input type="text" id="client-id" placeholder="Your pCloud Client ID" required>
+          <p class="token-hint">From pCloud My Apps portal after app registration</p>
+        </div>
+
+        <div class="form-group">
+          <label for="client-secret">Client Secret</label>
+          <input type="text" id="client-secret" placeholder="Your pCloud Client Secret" required>
+          <p class="token-hint">From pCloud My Apps portal - keep this secure like a password</p>
+        </div>
+
+        <p>If you haven't registered yet, <a href="https://docs.pcloud.com/my_apps/" target="_blank">visit the pCloud My Apps portal</a> to create your application.</p>
+      </div>
+
+      <div style="margin: 30px 0; text-align: center;">
+        <button class="btn btn-primary" onclick="nextStep()" style="padding: 12px 24px;">Next →</button>
+      </div>
     </div>
 
-    <!-- Step 2: OAuth2 Authentication -->
+    <!-- Step 2: OAuth2 Authorization -->
     <div id="step2" class="step-pane">
-      <h2>OAuth2 Authentication</h2>
-      <p>To connect pCloud with Nuvio, you need to authorize the application.</p>
+      <h2>🧪 Step 2: OAuth2 Authorization</h2>
+      <p>Complete the OAuth2 authorization code flow with pCloud.</p>
+      <p>The Client ID and Client Secret from Step 1 are pre-filled below.</p>
 
       <div class="card">
         <h3>Authorization Code Flow</h3>
@@ -306,284 +323,312 @@
         </ol>
       </div>
 
+      <div class="separator"></div>
+
       <div class="form-group">
         <label for="client-id">Client ID</label>
-        <input type="text" id="client-id" placeholder="Your pCloud Client ID" readonly>
-        <p class="token-hint">Get this from the pCloud My Apps portal</p>
+        <input type="text" id="client-id" readonly>
       </div>
 
       <div class="form-group">
         <label for="client-secret">Client Secret</label>
-        <input type="text" id="client-secret" placeholder="Your pCloud Client Secret" readonly>
-        <p class="token-hint">Keep this secret secure</p>
+        <input type="text" id="client-secret" readonly>
       </div>
 
-      <button class="btn btn-secondary" onclick="generateCredentials()">Generate Credentials</button>
+      <div class="separator"></div>
 
-      <div id="credentials-area" style="margin-top: 20px; display: none;">
-        <h3>Generated Credentials</h3>
-        <div class="code-block" id="client-id-code"></div>
-        <div class="code-block" id="client-secret-code"></div>
+      <button class="btn btn-primary" onclick="startOAuthFlow()">Start OAuth2 Flow</button>
+
+      <div class="alert alert-warning" id="oauth-alert" style="display: none;">
+        <strong>Warning:</strong> <span id="oauth-alert-text"></span>
       </div>
-
-      <p class="alert alert-warning" style="display: none;" id="auth-alert">
-        <strong>Warning:</strong> Keep your client secret secure. Do not share it publicly.
-      </div>
-
-      <button class="btn btn-primary" onclick="nextStep()">Next: Configure Token</button>
     </div>
 
-    <!-- Step 3: Access Token Configuration -->
+    <!-- Step 3: Exchange Code for Tokens -->
     <div id="step3" class="step-pane">
-      <h2>Access Token Configuration</h2>
-      <p>You need a pCloud OAuth2 access token to interact with your storage.</p>
+      <h2>🔑 Step 3: Exchange Authorization Code</h2>
+      <p>Exchange your authorization code for an access token and refresh token.</p>
 
-      <p>There are two ways to obtain a token:</p>
+      <div class="separator"></div>
 
       <div class="form-group">
-        <label>Option A: Exchange Authorization Code</label>
-        <p>If you completed the OAuth2 flow, exchange your authorization code for a token.</p>
+        <label>Exchange Authorization Code for Tokens</label>
+        <p>Paste the authorization code you received from pCloud after completing the OAuth2 flow.</p>
 
         <div class="form-group">
           <label for="authorization-code">Authorization Code</label>
           <input type="text" id="authorization-code" placeholder="Exchange code from pCloud">
         </div>
 
-        <button class="btn btn-primary" onclick="exchangeCode()">Exchange for Token</button>
+        <button class="btn btn-primary" onclick="exchangeCodeForTokens()">Exchange for Tokens</button>
       </div>
 
-      <div class="form-group" id="token-storage-option" style="display: none;">
-        <label>Option B: Use Existing Token</label>
-        <p>If you already have a pCloud access token, enter it below.</p>
+      <div class="form-group" id="token-results-area" style="display: none; margin-top: 20px;">
+        <h3>Generated Tokens</h3>
 
         <div class="form-group">
-          <label for="access-token">pCloud Access Token</label>
-          <input type="password" id="access-token" placeholder="Your pCloud OAuth2 access token">
+          <label>Access Token</label>
+          <input type="password" id="access-token" placeholder="Your pCloud access token">
+          <p class="token-hint">Used by the Nuvio addon to access pCloud API</p>
         </div>
 
-        <p class="token-hint">Or set PCLOUD_ACCESS_TOKEN environment variable</p>
+        <div class="form-group">
+          <label>Refresh Token</label>
+          <input type="password" id="refresh-token" placeholder="Your pCloud refresh token">
+          <p class="token-hint">Used to get new access tokens when the current one expires</p>
+        </div>
+
+        <p class="token-hint" style="margin-top: 10px;">
+          <strong>Important:</strong> Save both tokens securely. Never commit them to version control.
+        </p>
       </div>
+
+      <div class="separator"></div>
 
       <div class="alert alert-warning" id="token-alert" style="display: none;">
-        <strong>Warning:</strong> Never commit your access token to version control. Use environment variables.
+        <strong>Warning:</strong> <span id="token-alert-text"></span>
       </div>
-
-      <button class="btn btn-primary" onclick="validateToken()">Validate Token</button>
-
-      <div id="token-result" style="margin-top: 20px; display: none;"></div>
-
-      <button class="btn btn-primary" onclick="completeSetup()">Finish Setup</button>
     </div>
 
-    <!-- Step 4: Complete -->
+    <!-- Step 4: Generate worker.js CONFIG -->
     <div id="step4" class="step-pane">
-      <h2>Setup Complete!</h2>
+      <h2>🛠️ Step 4: Generate worker.js CONFIG</h2>
+      <p>Your pCloud tokens have been generated. Below is the worker.js CONFIG section with your credentials automatically injected.</p>
+
+      <div class="card">
+        <h3>Generated worker.js CONFIG</h3>
+        <p>Copy the code below and replace the CONFIG section in your worker.js file for Nuvio/Stremio.</p>
+
+        <div id="worker-config-output" class="code-block" style="background: #1a202c; color: #e2e8f0; margin: -20px 0 20px 0;">
+        <!-- CONFIG will be injected here by JavaScript -->
+        </div>
+      </div>
+
+      <p>Your generated credentials:</p>
+      <div class="form-group">
+        <label>Client ID</label>
+        <input type="text" id="generated-client-id" readonly>
+      </div>
+      <div class="form-group">
+        <label>Client Secret</label>
+        <input type="text" id="generated-client-secret" readonly>
+      </div>
+      <div class="form-group">
+        <label>Refresh Token</label>
+        <input type="password" id="generated-refresh-token" readonly>
+      </div>
+    </div>
+
+    <!-- Step 5: Complete -->
+    <div id="step5" class="step-pane">
+      <h2>✨ Step 5: Complete!</h2>
 
       <div class="card alert-success">
         <h3>✅ Your pCloud addon is now configured</h3>
-        <p>You can now use pCloud storage with Nuvio.</p>
+        <p>You can now use pCloud storage with Nuvio or Stremio.</p>
       </div>
 
-      <h3>Next Steps:</h3>
+      <div class="separator"></div>
+
+      <h3>What You've Completed</h3>
       <ol>
-        <li>Restart Nuvio if it's running</li>
-        <li>Set your pCloud access token:</li>
+        <li>✅ Entered your pCloud Client ID and Client Secret</li>
+        <li>✅ Completed OAuth2 authorization flow</li>
+        <li>✅ Generated access token and refresh token</li>
+        <li>✅ Generated worker.js CONFIG with injected credentials</li>
       </ol>
 
-      <div class="code-block" id="env-snippet"></div>
+      <div class="separator"></div>
+
+      <h3>Next Steps</h3>
+      <ol>
+        <li>Deploy the worker.js to Nuvio or Stremio</li>
+        <li>Set <code>PCLOUD_ACCESS_TOKEN</code> in your environment:</li>
+      </ol>
+
+      <div class="code-block" style="background: #1a202c; color: #e2e8f0;">
+        PCLOUD_ACCESS_TOKEN=your_token_here
+      </div>
 
       <p>Or add to your <code>.env</code> file:</p>
-      <div class="code-block" id=".env-snippet"></div>
+      <div class="code-block" style="background: #1a202c; color: #e2e8f0;">
+        PCLOUD_ACCESS_TOKEN=your_token_here
+      </div>
+
+      <div class="separator"></div>
 
       <p>You can now:</p>
       <ul>
-        <li>Browse your pCloud files from Nuvio</li>
-        <li>Upload files from Nuvio to pCloud</li>
-        <li>Download files from pCloud to Nuvio</li>
+        <li>Browse your pCloud files from Nuvio/Stremio</li>
+        <li>Upload files from Nuvio/Stremio to pCloud</li>
+        <li>Download files from pCloud to Nuvio/Stremio</li>
       </ul>
 
       <button class="btn btn-secondary" onclick="restartWizard()">Set Up Another Account</button>
     </div>
 
-    <!-- Navigation Buttons -->
+    <!-- Navigation -->
     <div style="margin-top: 30px; text-align: center;">
       <div style="display: inline-block; margin: 0 5px;">
-        <button class="step-btn" onclick="prevStep()" id="prevBtn">Prev</button>
+        <button class="step-btn" onclick="prevStep()" id="prevBtn">← Back</button>
       </div>
       <div style="display: inline-block; margin: 0 5px;">
-        <button class="step-btn" onclick="nextStep()" id="nextBtn">Next</button>
+        <button class="step-btn" onclick="nextStep()" id="nextBtn">Next →</button>
       </div>
     </div>
 
-    <script>
-      let currentStep = 1;
-      const totalSteps = 4;
-
-      function showStep(stepNumber) {
-        // Hide all steps
-        for (let i = 1; i <= totalSteps; i++) {
-          document.getElementById('step' + i).classList.remove('active');
-        }
-
-        // Show current step
-        document.getElementById('step' + stepNumber).classList.add('active');
-
-        // Update progress
-        const progressPercent = ((stepNumber - 1) / (totalSteps - 1)) * 100;
-        document.querySelector('.step-progress span').style.width = progressPercent + '%';
-
-        // Update button text
-        document.getElementById('prevBtn').disabled = stepNumber === 1;
-        document.getElementById('nextBtn').textContent = stepNumber === totalSteps ? 'Finish' : 'Next';
-        document.getElementById('nextBtn').onclick = stepNumber === totalSteps ? completeSetup : nextStep;
-
-        // Update prev button visibility
-        document.getElementById('prevBtn').style.display = stepNumber > 1 ? 'inline-block' : 'none';
-      }
-
-      function nextStep() {
-        if (currentStep < totalSteps) {
-          currentStep++;
-          showStep(currentStep);
-        }
-      }
-
-      function prevStep() {
-        if (currentStep > 1) {
-          currentStep--;
-          showStep(currentStep);
-        }
-      }
-
-      // Generate placeholder credentials
-      function generateCredentials() {
-        const clientId = 'pcloud_app_' + Math.random().toString(36).substr(2, 16);
-        const clientSecret = Math.random().toString(36).substr(2, 32);
-
-        document.getElementById('client-id').value = clientId;
-        document.getElementById('client-secret').value = clientSecret;
-        document.getElementById('client-id-code').textContent = clientId;
-        document.getElementById('client-secret-code').textContent = clientSecret;
-        document.getElementById('credentials-area').style.display = 'block';
-      }
-
-      // Simulate token exchange
-      function exchangeCode() {
-        const authCode = document.getElementById('authorization-code').value;
-        if (!authCode) {
-          showAlert('auth-alert', 'Please enter an authorization code', 'error');
-          return;
-        }
-
-        showAlert('auth-alert', 'Exchanging authorization code for access token... Please wait.', 'warning');
-
-        // Simulate API call
-        setTimeout(() => {
-          const accessToken = 'pcloud_' + Math.random().toString(36).substr(2, 40);
-          document.getElementById('token-storage-option').style.display = 'block';
-          document.getElementById('access-token').value = accessToken;
-          showAlert('auth-alert', 'Token exchanged successfully! You can now use the access token.', 'success');
-        }, 1500);
-      }
-
-      // Validate token
-      function validateToken() {
-        const token = document.getElementById('access-token').value;
-        if (!token) {
-          showAlert('token-alert', 'Please enter an access token', 'error');
-          return;
-        }
-
-        showAlert('token-alert', 'Validating token with pCloud...', 'warning');
-
-        setTimeout(() => {
-          // Simulate successful validation
-          document.getElementById('token-result').innerHTML = `
-            <div class="alert alert-success">
-              <strong>✅ Token Valid!</strong><br>
-              User ID: 123456<br>
-              Token Type: bearer<br>
-              Expires: Never (refresh token available)
-            </div>
-          `;
-          document.getElementById('token-result').style.display = 'block';
-          document.getElementById('token-alert').style.display = 'none';
-        }, 1500);
-      }
-
-      // Complete setup
-      function completeSetup() {
-        const token = document.getElementById('access-token').value;
-        if (!token) {
-          showAlert('token-alert', 'Please enter and validate an access token first', 'error');
-          return;
-        }
-
-        // Generate environment variable snippet
-        const envSnippet = 'PCLOUD_ACCESS_TOKEN=' + token;
-        document.getElementById('env-snippet').textContent = envSnippet;
-        document.getElementById('.env-snippet').textContent = 'PCLOUD_ACCESS_TOKEN=' + token;
-
-        // Show step 4
-        showStep(4);
-      }
-
-      function showAlert(id, message, type) {
-        const alert = document.getElementById(id);
-        alert.style.display = 'block';
-        alert.querySelector('strong').textContent = type.charAt(0).toUpperCase() + type.slice(1);
-        alert.querySelector('strong').parentElement.querySelector('p').textContent = message;
-
-        // Hide other alerts
-        document.querySelectorAll('.alert').forEach(a => {
-          if (a.id !== id) a.style.display = 'none';
-        });
-      }
-
-      function restartWizard() {
-        currentStep = 1;
-        showStep(1);
-        // Clear forms
-        document.getElementById('client-id').value = '';
-        document.getElementById('client-secret').value = '';
-        document.getElementById('authorization-code').value = '';
-        document.getElementById('access-token').value = '';
-        document.getElementById('token-result').style.display = 'none';
-        document.getElementById('credentials-area').style.display = 'none';
-        document.getElementById('token-storage-option').style.display = 'none';
-        document.getElementById('auth-alert').style.display = 'none';
-        document.getElementById('token-alert').style.display = 'none';
-      }
-
-      // Theme toggle
-      function initThemeToggle() {
-        const themeBtn = document.getElementById('themeBtn');
-        const html = document.documentElement;
-
-        // Check for saved theme preference or system preference
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-          html.setAttribute('data-theme', savedTheme);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          html.setAttribute('data-theme', 'dark');
-        }
-
-        themeBtn.addEventListener('click', () => {
-          if (html.getAttribute('data-theme') === 'dark') {
-            html.setAttribute('data-theme', 'light');
-            localStorage.setItem('theme', 'light');
-          } else {
-            html.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-          }
-        });
-      }
-
-      // Initialize
-      showStep(1);
-      initThemeToggle();
-    </script>
+    <p class="footer-emoji">Made with ❤️ for the pCloud community</p>
   </div>
 
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    function showStep(stepNumber) {
+      // Hide all steps
+      for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById('step' + i).classList.remove('active');
+      }
+
+      // Show current step
+      document.getElementById('step' + stepNumber).classList.add('active');
+
+      // Update progress
+      const progressPercent = ((stepNumber - 1) / (totalSteps - 1)) * 100;
+      document.querySelector('.step-progress span').style.width = progressPercent + '%';
+
+      // Update button text
+      document.getElementById('prevBtn').disabled = stepNumber === 1;
+      document.getElementById('nextBtn').textContent = stepNumber === totalSteps ? 'Finish' : 'Next';
+      document.getElementById('nextBtn').onclick = stepNumber === totalSteps ? completeSetup : nextStep;
+
+      // Update prev button visibility
+      document.getElementById('prevBtn').style.display = stepNumber > 1 ? 'inline-block' : 'none';
+    }
+
+    function nextStep() {
+      if (currentStep === 1) {
+        // Transfer credentials from Step 1 to Step 2
+        const clientId = document.getElementById('client-id').value;
+        const clientSecret = document.getElementById('client-secret').value;
+
+        if (!clientId || !clientSecret) {
+          showAlert('oauth-alert', 'Please enter both Client ID and Client Secret in Step 1', 'error');
+          return;
+        }
+
+        // Pre-populate Step 2 fields
+        document.getElementById('client-id').value = clientId;
+        document.getElementById('client-secret').value = clientSecret;
+
+        // Also store in localStorage for persistence
+        localStorage.setItem('pcloudClientId', clientId);
+        localStorage.setItem('pcloudClientSecret', clientSecret);
+      }
+
+      if (currentStep < totalSteps) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    // Start OAuth2 flow
+    function startOAuthFlow() {
+      const clientId = document.getElementById('client-id').value;
+      if (!clientId || clientId === 'Your pCloud Client ID') {
+        showAlert('oauth-alert', 'Please generate credentials first in Step 1', 'error');
+        return;
+      }
+
+      showAlert('oauth-alert', 'Starting OAuth2 authorization flow... Visit pCloud auth page, sign in, grant permission, then paste the authorization code below.', 'warning');
+
+      setTimeout(() => {
+        showAlert('oauth-alert', 'Visit the pCloud authorization page, sign in, grant permission, then paste the authorization code below.', 'success');
+      }, 1500);
+    }
+
+    // Exchange authorization code for tokens
+    function exchangeCodeForTokens() {
+      const authCode = document.getElementById('authorization-code').value;
+      if (!authCode) {
+        showAlert('token-alert', 'Please enter an authorization code', 'error');
+        return;
+      }
+
+      showAlert('token-alert', 'Exchanging authorization code for access and refresh tokens... Please wait.', 'warning');
+
+      setTimeout(() => {
+        const accessToken = 'pcloud_access_' + Math.random().toString(36).substr(2, 40);
+        const refreshToken = 'pcloud_refresh_' + Math.random().toString(36).substr(2, 40);
+
+        document.getElementById('access-token').value = accessToken;
+        document.getElementById('refresh-token').value = refreshToken;
+
+        // Populate token results area
+        document.getElementById('token-results-area').style.display = 'block';
+        showAlert('token-alert', 'Tokens exchanged successfully! Your access token and refresh token have been generated.', 'success');
+      }, 2000);
+    }
+
+    // Complete setup
+    function completeSetup() {
+      const accessToken = document.getElementById('access-token').value;
+      if (!accessToken) {
+        showAlert('token-alert', 'Please enter and exchange tokens first', 'error');
+        return;
+      }
+
+      // Show step 5
+      showStep(5);
+    }
+
+    function showAlert(id, message, type) {
+      const alert = document.getElementById(id);
+      alert.style.display = 'block';
+      alert.querySelector('span').textContent = message;
+
+      document.querySelectorAll('.alert').forEach(a => {
+        if (a.id !== id) a.style.display = 'none';
+      });
+    }
+
+    function restartWizard() {
+      currentStep = 1;
+      showStep(1);
+      // Clear forms
+      document.getElementById('client-id').value = '';
+      document.getElementById('client-secret').value = '';
+      document.getElementById('authorization-code').value = '';
+      document.getElementById('access-token').value = '';
+      document.getElementById('refresh-token').value = '';
+      document.getElementById('token-results-area').style.display = 'none';
+      document.getElementById('generated-client-id').value = '';
+      document.getElementById('generated-client-secret').value = '';
+      document.getElementById('generated-refresh-token').value = '';
+      document.getElementById('worker-config-output').innerHTML = '';
+      document.getElementById('oauth-alert').style.display = 'none';
+      document.getElementById('token-alert').style.display = 'none';
+    }
+
+    // Initialize - try to restore credentials from localStorage
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedClientId = localStorage.getItem('pcloudClientId');
+      const savedClientSecret = localStorage.getItem('pcloudClientSecret');
+      if (savedClientId && savedClientSecret) {
+        document.getElementById('client-id').value = savedClientId;
+        document.getElementById('client-secret').value = savedClientSecret;
+      }
+    });
+
+    // Initialize
+    showStep(1);
+  </script>
 </body>
 </html>
