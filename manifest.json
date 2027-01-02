@@ -5,23 +5,23 @@
   "version": "5.2.0",
   "author": "User",
   "type": "video",
-  "resources": {
-    "stream": {
+  "resources": [
+    {
       "types": ["movie", "series", "anime"],
       "id": "stream"
     },
-    "catalog": {
+    {
       "types": ["movie", "series"],
       "id": "catalog"
     },
-    "meta": {
+    {
       "types": ["movie", "series"],
       "id": "meta"
     }
-  },
+  ],
   "author": {
     "name": "User",
-    "url": "https://github.com/Erick-Navarrete/nuvio-pcloud-addon"
+    "url": "https://github.com/erick-navarrete/nuvio-pcloud-addon"
   },
   "capabilities": {
     "ui": true,
