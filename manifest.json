@@ -7,14 +7,17 @@
   "type": "video",
   "resources": [
     {
+      "name": "Stream",
       "types": ["movie", "series", "anime"],
       "id": "stream"
     },
     {
+      "name": "Catalog",
       "types": ["movie", "series"],
       "id": "catalog"
     },
     {
+      "name": "Meta",
       "types": ["movie", "series"],
       "id": "meta"
     }
