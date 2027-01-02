@@ -30,9 +30,9 @@ proxiedPlayback: false, // false = player streams straight from pCloud (no Worke
 strictTitleCheck: false,
 maxFilesToFetch: 1000,
 folderIds: [],
-clientId: "CLIENT_ID_PLACEHOLDER",
-clientSecret: "CLIENT_SECRET_PLACEHOLDER",
-refreshToken: "REFRESH_TOKEN_PLACEHOLDER"
+clientId: "",
+clientSecret: "",
+refreshToken: ""
 };
 // --- In-Memory Caching ---
 const streamCache = new Map();
