@@ -13,6 +13,9 @@
       "authorizeEndpoint": "https://login.pcloud.com/oauth2/authorize",
       "scopes": ["files.read", "files.write"],
       "tokenStorage": "localStorage" // or sessionStorage, database, etc.
+      "accessToken": "NKvx7ZwGSvJkZLCIMUBsoPLkXMC2oDqnAYyJyxFk7",
+      "clientId": "HdPazHrgqvj",
+      "clientSecret": "KoXgFUyLiiL1DHv8IXgOJH4qhHyk"
     },
 
     "pcloudSdk": {
